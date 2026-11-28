@@ -28,8 +28,6 @@ Uniview Kube Hub is built on proven cloud-native standards and modern zero-trust
 
 ### 🔐 Access Control & RBAC Improvements
 
-### 🔐 Access Control & RBAC Improvements
-
 > | Market Challenges | The Uniview Kube Hub Solution |
 > | :--- | :--- |
 > | **Complicated CLI & login friction** *(Teleport `tsh`, Rancher, Capsule)* | Seals auth complexity inside the API broker and token lifecycle—preserving 100% native `kubectl` workflows with zero extra binaries or in-place impersonation. |
