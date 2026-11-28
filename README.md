@@ -33,8 +33,8 @@ Uniview Kube Hub is built on proven cloud-native standards and modern zero-trust
 > | Market Challenges | The Uniview Kube Hub Solution |
 > | :--- | :--- |
 > | **Complicated CLI & login friction** *(Teleport `tsh`, Rancher, Capsule)* | Seals auth complexity inside the API broker and token lifecycle—preserving 100% native `kubectl` workflows with zero extra binaries or in-place impersonation. |
-> | **Rough machine & CI/CD access lacking purpose-built fluency, driving up in-place engineering costs** | Provides a purpose-built, self-service machine token workflow with scoped permissions, automated rotation, and instant revocation—eliminating custom glue scripts and ongoing DevOps maintenance. |
-> | **Complex X.509 & PKI setups requiring heavy infrastructure and rough UX** | Eliminates manual client-certificate generation and custom PKI plumbing—delivering clean, browser-driven OIDC/SSO access out of the box. |
+> | **Rough support for machine access (e.g. CI/CD) lacking purpose-built fluency, driving up in-place engineering costs** | Provides a purpose-built, self-service machine token workflow with scoped permissions, automated rotation, and instant revocation—eliminating custom glue scripts and ongoing DevOps maintenance. |
+> | **Complex X.509 & PKI setups requiring heavy infrastructure (another k8s cluster) and rough UX** | Eliminates manual client-certificate generation and custom PKI plumbing—delivering clean, browser-driven OIDC/SSO access out of the box. |
 > | **Abstract, clunky user onboarding and manual access setup** *(Rancher Auth)* | Simplifies user onboarding and tenant access delegation into a fluent, one-click workflow with instant revocation across hundreds of clusters. |
 > | **Deeply modified user experience** *(proprietary wrappers & custom flows)* | Preserves a 100% generic, upstream-identical Kubernetes workflow across `kubectl`, Helm, and CI/CD pipelines so developers face zero learning curve. |
 > | **Insecure subject cluster integration** *(observed in KCP & proxy tools)* | Reinforced with centralized OIDC/SSO, scoped session boundaries, and 100% audit traceability for SOC 2 and GDPR compliance. |
