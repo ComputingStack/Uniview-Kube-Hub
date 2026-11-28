@@ -37,6 +37,7 @@ Uniview Kube Hub is built on proven cloud-native standards and modern zero-trust
 > | **Abstract, clunky user onboarding and manual access setup** *(Rancher Auth)* | Simplifies user onboarding and tenant access delegation into a fluent, one-click workflow with instant revocation across hundreds of clusters. |
 > | **Deeply modified user experience** *(proprietary wrappers & custom flows)* | Preserves a 100% generic, upstream-identical Kubernetes workflow across `kubectl`, Helm, and CI/CD pipelines so developers face zero learning curve. |
 > | **Insecure subject cluster integration** *(observed in KCP & proxy tools)* | Reinforced with centralized OIDC/SSO, scoped session boundaries, and 100% audit traceability for SOC 2 and GDPR compliance. |
+> | **Narrow, single-purpose access tools with limited platform scope** *(point-solution proxies & CLI wrappers)* | Built on a zero-trust access control foundation that naturally and optionally extends into **Comprehensive Multi-Tenancy**, developer workspaces, application portfolios, self-service consoles, and other high-demand enterprise capabilities as you grow. |
 
 
 
