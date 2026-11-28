@@ -50,7 +50,7 @@ Uniview Kube Hub is built on proven cloud-native standards and modern zero-trust
 > | **Lengthy setup & disruptive integration** | Plug-and-play onboarding connects to existing clusters in minutes with nothing to install, modify, or restart on your target clusters. |
 > | **New services & CRDs blocked** *(vCluster sync limitations)* | Uses zero resource-syncing layers—allowing workloads like **KubeVirt VMs**, **Knative**, and GPU operators to run natively without friction. |
 > | **Missing native multi-cluster & billing readiness** *(Capsule, vCluster, OpenCost)* | Supports multi-cluster fleet sharing, cross-cluster Prometheus metering, and integrated payment gateways out of the box. |
-> | **Supports Only One Type of Multi-Tenancy** *(Capsule soft-only vs. vCluster hard-only)* | Comprehensive both **soft multi-tenancy** (namespace & user grouping) and **hard multi-tenancy** (dedicated cluster sharing) in a single platform. |
+> | **Supports only ene either Soft or Hard Multi-Tenancy, barely both** *(Capsule soft-only vs. vCluster hard-only)* | Comprehensive both **soft multi-tenancy** (namespace & user grouping) and **hard multi-tenancy** (dedicated cluster sharing) in a single platform. |
 > | **Admin-heavy UIs lacking a single-pane, user-oriented deep console** *(Rancher, vCluster)* | Delivers a dedicated, syntax-rigorous **User Console** alongside the Admin Console—giving tenants full Kubernetes object depth, dynamic cluster views, and guided workflows without infrastructure clutter. |
 > | **Lack of cross-cluster identity, making business scaling difficult** | Provides a unified global identity layer across hundreds of clusters—allowing internal teams and external clients to authenticate once and scale seamlessly across fleets. |
 
