@@ -24,19 +24,30 @@ The quick architecture view of Uniview Kube Hub:
 
 ## 🎯 Purpose-Built to Avoid Known Flaws
 
-Uniview is a recent solution that is built over many mature techniques and leverages the latest best practices, while avoiding the common known issues in many multi-tenancy solutions and Kubernete Management platforms.  A few significant improvements include:
+Uniview Kube Hub is built on proven cloud-native standards and modern zero-trust architecture, engineered specifically to eliminate the operational overhead, security gaps, and architectural compromises found in legacy Kubernetes management and multi-tenancy tools.
+
+### 🔐 Access Control & RBAC Improvements
 
 > [!TIP]
-> ### 💡 Quick Comparison Table
-> | Legacy Challenge | The Uniview Solution |
+> ### 💡 Access Control Comparison
+> | Legacy Challenge | The Uniview Kube Hub Solution |
 > | :--- | :--- |
-> | **Bloated in-cluster objects** *(vCluster/Capsule)* | Uniview moves them entirely outside the cluster. |
-> | **Complicated Kubectl CLI setup** *(Capsule/Rancher)* | Uniview remains natively identical to upstream Kubernetes. |
-> | **New services (like KubeVirt) blocked** *(vCluster)* | Uniview uses no synchronization mechanisms that could block them. |
-> | **Missing multi-cluster support** *(Capsule/vCluster)* | Uniview supports multi-cluster natively. |
-> | **Abstract or manual tenant onboarding** *(Rancher Auth)* | Uniview simplifies onboarding to just one single step. |
-> | **Thin, feature-limited tooling** *(when seen at feature engine)*| Uniview is built from the ground up to be truly enterprise-grade. |
-> | **Insecure integration with subject cluster** *(commonly observed in KCP)* | Uniview is reinforced using a robust OIDC mechanism. |
+> | **Complicated CLI & login friction** *(Teleport `tsh`, Rancher, Capsule)* | Seals auth complexity inside the API broker and token lifecycle—preserving 100% native `kubectl` workflows with zero extra binaries or in-place impersonation. |
+> | **Insecure subject cluster integration** *(observed in KCP & proxy tools)* | Reinforced with centralized OIDC/SSO, short-lived human sessions, scoped machine tokens, and 100% audit traceability for SOC 2 and GDPR compliance. |
+> | **Abstract or manual tenant access setup** *(Rancher Auth)* | Simplifies onboarding and access delegation to one click—with instant, clean revocation across hundreds of clusters. |
+> | **Thin, desktop-only client tooling** *(Lens, Headlamp)* | Delivers a syntax-rigorous, enterprise-grade web console secured with built-in SSO, MFA, and centralized governance. |
+
+### 🏢 Comprehensive Multi-Tenancy Improvements
+
+> [!TIP]
+> ### 💡 Multi-Tenancy Comparison
+> | Legacy Challenge | The Uniview Kube Hub Solution |
+> | :--- | :--- |
+> | **Bloated in-cluster agents & control planes** *(vCluster, Rancher, Capsule)* | Plug-and-play external architecture—nothing to install or change on your target clusters, resulting in zero agent or CPU overhead. |
+> | **Single-lane isolation models** *(Capsule soft-only vs. vCluster hard-only)* | Unifies both **soft multi-tenancy** (namespace & user grouping) and **hard multi-tenancy** (dedicated cluster sharing) in a single pane of glass. |
+> | **New services & CRDs blocked** *(vCluster sync limitations)* | Uses zero resource-syncing layers—allowing workloads like **KubeVirt VMs**, **Knative**, and GPU operators to run natively without friction. |
+> | **Missing native multi-cluster & billing readiness** *(Capsule, vCluster, OpenCost)* | Supports multi-cluster fleet sharing, cross-cluster Prometheus metering, and integrated payment gateways out of the box. |
+
 
 ## 🚀 Why Uniview Kube Hub
 Uniview has many unique features that make it a good option for different use cases. 
