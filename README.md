@@ -1,6 +1,6 @@
 # Uniview Kube Hub
 
-Uniview Kube Hub is a light-weight multi-tenant mulit-cluster Kubernetes management platform that enables enterprise to share Kubernetes infrastures within the organization or to external clients easily and consistently.
+Uniview Kube Hub is comprehensive multi-tenant and access control Kubernetes platform that enables enterprise to share Kubernetes infrastures within the organization or to external clients easily and consistently.  Paired with a syntax-rigorous enterprise user console, cross-cluster metering, and integrated billing, it is an elegant, practical, and modern platform that turns raw Kubernetes, bare-metal, and GPU clusters into business-ready services.
 The current repo is for public pullable artifacts and utilities for successful deploy, manage, and customize of Uniview Kube Hub.  It complements the official documentation of Uniview official website below. 
 
 For further details, refer to: 
