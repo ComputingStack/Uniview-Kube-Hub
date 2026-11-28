@@ -66,6 +66,9 @@ If you like vCluster, or Capsule tenancy implementation, but also aware the sync
 
 For cloud service providers, Uniview has comprehensive features out of box ready for selling namespace level resource, node level or a cluster level, user onboarding from public, invoice and payment gateway and public facing user consoles etc. 
 
+## 🚀 Get Started & Connect
 
+**Uniview Kube Hub** bridges a critical market gap with refined zero-trust access control and comprehensive multi-tenancy. While stitching together an equivalent stack from fragmented open-source tools is possible, achieving production usability and enterprise compliance often takes months—or even years—of complex engineering. Uniview Kube Hub delivers a proven, out-of-the-box foundation ready for the majority of enterprise and CSP use cases, giving you the agility to build your differentiation and lead in your market.
 
-
+* **Request a Demo, Trial, or Partnership:** Reach out to our team at [ComputingStack Contact](https://www.computingstack.com/contact) (or call us ) for quotes, live walkthroughs, or consultancy.
+* **Questions & Feedback:** Open an issue or start a discussion right here in this repository—our engineering team responds promptly.
