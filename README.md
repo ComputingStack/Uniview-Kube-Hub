@@ -40,14 +40,13 @@ Uniview Kube Hub is built on proven cloud-native standards and modern zero-trust
 
 > | Market Challenges | The Uniview Kube Hub Solution |
 > | :--- | :--- |
-> | **Single-lane isolation models** *(Capsule soft-only vs. vCluster hard-only)* | Unifies both **soft multi-tenancy** (namespace & user grouping) and **hard multi-tenancy** (dedicated cluster sharing) in a single pane of glass. |
-> | **Admin-heavy UIs lacking a single-pane, user-oriented deep console** *(Rancher, vCluster)* | Delivers a dedicated, syntax-rigorous **User Console** alongside the Admin Console—giving tenants full Kubernetes object depth, dynamic cluster views, and guided workflows without infrastructure clutter. |
+> | **Bloated in-cluster agents & control planes** *(vCluster, Capsule)* | External, agentless architecture leaves zero footprint or CPU/memory drain on workload clusters. |
 > | **High Total Cost of Ownership (TCO) & maintenance burden** | Eliminates per-cluster control plane upgrades, agent troubleshooting, and ongoing infrastructure overhead—keeping Day-2 operations lean and sustainable. |
 > | **Lengthy setup & disruptive integration** | Plug-and-play onboarding connects to existing clusters in minutes with nothing to install, modify, or restart on your target clusters. |
-> | **Bloated in-cluster agents & control planes** *(vCluster, Rancher, Capsule)* | External, agentless architecture leaves zero footprint or CPU/memory drain on workload clusters. |
 > | **New services & CRDs blocked** *(vCluster sync limitations)* | Uses zero resource-syncing layers—allowing workloads like **KubeVirt VMs**, **Knative**, and GPU operators to run natively without friction. |
 > | **Missing native multi-cluster & billing readiness** *(Capsule, vCluster, OpenCost)* | Supports multi-cluster fleet sharing, cross-cluster Prometheus metering, and integrated payment gateways out of the box. |
-
+> | **Single-lane isolation models** *(Capsule soft-only vs. vCluster hard-only)* | Unifies both **soft multi-tenancy** (namespace & user grouping) and **hard multi-tenancy** (dedicated cluster sharing) in a single pane of glass. |
+> | **Admin-heavy UIs lacking a single-pane, user-oriented deep console** *(Rancher, vCluster)* | Delivers a dedicated, syntax-rigorous **User Console** alongside the Admin Console—giving tenants full Kubernetes object depth, dynamic cluster views, and guided workflows without infrastructure clutter. |
 
 ## 🚀 Why Uniview Kube Hub
 Uniview has many unique features that make it a good option for different use cases. 
