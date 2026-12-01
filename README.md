@@ -68,6 +68,7 @@ Need **vCluster-style** cluster sharing across your organization without **bloat
 Want to manage many clusters, hundreds of users, and dozens of tenants through a single broker and unified sign-in like **Rancher Prime**, without **massive overhead, complexity, and ecosystem lock-in**? **Uniview Kube Hub** fits right into your existing stack:
 * **Bring Your Own Cluster & Ecosystem (BYOC):** Unlike Rancher Prime—which is built around its own Kubernetes distribution (**RKE2**) and provisioning system—Uniview seamlessly complements any existing infrastructure or provisioning engine (including **CAPI**) without replacing it.
 * **Scalable Tenant-as-a-Service:** Uses externalized, repeatable access control rather than managing **internal tenancy** across separate target clusters, scaling effortlessly to massive user bases.
+* Unlike Rancher Prime is administrator oriened Console, Uniview provides both end user(tenant) console and administrator console, that makes it ideal for infrastructure providers too.
 
 ### Unmodified Access Control (vs. Teleport)
 Looking for **Teleport-style** decoupled multi-cluster access with single sign-in, without **short-lived access certificates** breaking standard ecosystem workflows like **machine-based authentication**? **Uniview Kube Hub** keeps your workflows completely intact:
