@@ -86,6 +86,10 @@ Want the enterprise-grade management of **Rancher Prime** or **OpenShift OIDC**,
 * **Dual-level control:** Manage infrastructure cleanly at **both the cluster level and the namespace level** simultaneously.
 * **First-class namespace RBAC:** Delivers identical enterprise-grade resource access control across shared cluster namespaces and dedicated clusters alike.
 
+### Full Dashboard & Advanced Application Console: Serverless, KubeVirt VMs, and Beyond
+Uniview provides a single pane of glass for managing all Kubernetes objects, paired with critical add-ons like Serverless, KubeVirt VMs, and a built-in noVNC console—delivering a complete, enterprise-ready platform.  It also delivers Pod-as-a-Service with rapid GPU workload provisioning—empowering AI developers to deploy instantly without mastering Kubernetes DevOps—for a complete, enterprise-ready platform.
+
+
 ### Built-In Monetization for Cloud Service Providers
 Launching a commercial Kubernetes service? **Uniview Kube Hub** ships out of the box with everything needed to package and sell infrastructure at the **namespace, node, or cluster level**—including public user onboarding, self-service user consoles, invoicing, and payment gateway integration.
 
