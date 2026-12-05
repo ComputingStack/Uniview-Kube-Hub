@@ -1,7 +1,7 @@
 services:
   uniview-idp:
     image: computingstack/uniview-idp:latest
-    container_name: uniview-idp2
+    container_name: uniview-idp
     restart: always
     ports:
       - "5001:5001"
