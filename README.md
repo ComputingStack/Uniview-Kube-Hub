@@ -100,3 +100,6 @@ Launching a commercial Kubernetes service? **Uniview Kube Hub** ships out of the
 
 * **Request a Demo, Trial, or Partnership:** Reach out to our team at [ComputingStack Contact](https://www.computingstack.com/contact) (or call us ) for quotes, live walkthroughs, or consultancy.
 * **Questions & Feedback:** Open an issue or start a discussion right here in this repository—our engineering team responds promptly.
+
+Other Resources:
+Visit Uniview Kube Hub official pages: https://www.computingstack.com/uniview-kube-hub
