@@ -19,7 +19,7 @@ Use the exact same deployment artifacts in this repository for evaluation trials
 
 Spin up a local instance of Uniview Kube Hub in seconds using Docker Compose:
 
-```bash
+```
 git clone https://github.com/ComputingStack/Uniview-Kube-Hub.git
 cd Uniview-Kube-Hub/quickstart
 docker compose up -d
