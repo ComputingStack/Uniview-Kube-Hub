@@ -4,8 +4,9 @@
 
 This repository hosts the public deployment artifacts, manifests, and utilities needed to install, evaluate, and run Uniview Kube Hub in production.
 
-* **Product Overview:** https://computingstack.com
-* **Official Documentation:** https://computingstack.com
+* - Product page: https://www.computingstack.com/kubernetes-hub
+* - Documentation: https://www.computingstack.com/docs/docs/kubehub/
+
 
 ## 📦 Editions & Licensing (Free Under 1,000 vCPUs)
 
