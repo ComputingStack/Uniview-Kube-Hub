@@ -15,6 +15,19 @@ Use the exact same deployment artifacts in this repository for evaluation trials
 * **Starter / Community Edition (Free):** Full production features included at **zero cost for fleets under 1,000 vCPUs**. Ideal for startups, internal platform teams, and proof-of-concept trials.
 * **Enterprise / CSP Edition (Paid):** Built for deployments **exceeding 1,000 vCPUs** or organizations requiring commercial SLAs, custom branding, and dedicated engineering support. [Contact ComputingStack](https://computingstack.com) to obtain a commercial license key.
 
+## ⚡ Quick Start (30-Second Local Trial)
+
+Spin up a local instance of Uniview Kube Hub in seconds using Docker Compose:
+
+```bash
+git clone https://github.com/ComputingStack/Uniview-Kube-Hub.git
+cd Uniview-Kube-Hub/quickstart
+docker compose up -d
+```
+
+For production high-availability deployments, custom OIDC setup, and cluster onboarding instructions, see the [Installation Directory](./Install) or our [Official Documentation](https://computingstack.com).
+
+
 ## 🏗️ Architecture Overview
 
 <p align="center">
