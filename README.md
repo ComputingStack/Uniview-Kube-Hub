@@ -4,8 +4,8 @@
 
 > **Ready to Run Out of the Box:** This repository hosts the deployment manifests, Compose files, and installation artifacts. While the core engine source code is maintained privately, **pre-built production container images are published in a public registry (`computingstack/uniview-kube-hub`) and can be pulled immediately**—with no sign-up, sales gate, or license key required for fleets under **1,000 vCPUs**.
 
-* **Product Overview:** [https://computingstack.com](https://computingstack.com)
-* **Documentation:** [https://computingstack.com](https://computingstack.com)
+* **Product Overview:** [https://www.computingstack.com/kubernetes-hub](https://www.computingstack.com/kubernetes-hub)
+* **Documentation:** [https://www.computingstack.com/docs](https://www.computingstack.com/docs)
 
 ---
 
