@@ -1,69 +1,82 @@
 # Uniview Kube Hub
 
-**Uniview Kube Hub** is a zero-overhead Kubernetes multi-tenancy and Zero-Trust access control platform. Built for enterprise platform teams and Cloud Service Providers (CSPs), it pairs an unmodified `kubectl` developer workflow with dual User/Admin consoles, cross-cluster metering, and automated GPU/Kubernetes billing.
+**Uniview Kube Hub** is a zero-footprint Kubernetes multi-tenancy, Zero-Trust RBAC, and GPU/AI monetization platform. Built for enterprise platform teams and Cloud Service Providers (CSPs), it connects to existing EKS, AKS, GKE, OpenShift, and bare-metal clusters with zero in-cluster agents—giving engineers an unmodified `kubectl` workflow and giving tenants a self-service web console.
 
-This repository hosts the public deployment artifacts, manifests, and utilities needed to install, evaluate, and run Uniview Kube Hub in production.
+> **Ready to Run Out of the Box:** This repository hosts the deployment manifests, Compose files, and installation artifacts. While the core engine source code is maintained privately, **pre-built production container images are published in a public registry (`computingstack/uniview-kube-hub`) and can be pulled immediately**—with no sign-up, sales gate, or license key required for fleets under **1,000 vCPUs**.
 
-* - Product page: https://www.computingstack.com/kubernetes-hub
-* - Documentation: https://www.computingstack.com/docs/docs/kubehub/
+* **Product Overview:** [https://computingstack.com](https://computingstack.com)
+* **Documentation:** [https://computingstack.com](https://computingstack.com)
 
+---
 
-## 📦 Editions & Licensing (Free Under 1,000 vCPUs)
+## 🖥️ Console Previews
 
-Use the exact same deployment artifacts in this repository for evaluation trials, free production clusters, and large commercial fleets—**no reinstallation required when upgrading**:
+| Cluster Fleet & Governance Hub | Isolated Tenant Namespace Hub |
+| :---: | :---: |
+| <img src="./images/cluster-hub.png" alt="Cluster Fleet and Governance Hub" width="100%"> | <img src="./images/namespace-hub.png" alt="Isolated Tenant Namespace Console" width="100%"> |
+| *Onboard EKS, AKS, GKE & bare-metal fleets, configure centralized OIDC, and govern RBAC and metering* | *Self-service tenant workspace to launch vLLM/Jupyter GPU pods, KubeVirt VMs, and track live spend* |
 
-* **Starter / Community Edition (Free):** Full production features included at **zero cost for fleets under 1,000 vCPUs**. Ideal for startups, internal platform teams, and proof-of-concept trials.
-* **Enterprise / CSP Edition (Paid):** Built for deployments **exceeding 1,000 vCPUs** or organizations requiring commercial SLAs, custom branding, and dedicated engineering support. [Contact ComputingStack](https://computingstack.com) to obtain a commercial license key.
+---
 
-## ⚡ Quick Start (30-Second Local Trial)
+## 📦 Editions & Free Tier (Up to 1,000 vCPUs)
 
-Spin up a local instance of Uniview Kube Hub in seconds using Docker Compose:
+The exact same deployment artifacts in this repository work for local trials, free production fleets, and commercial deployments—with no reinstallation needed when scaling up:
 
-```
+* **Community / Starter Edition (Free):** Full production feature set at **zero cost for clusters totaling under 1,000 vCPUs**.
+* **Enterprise / CSP Edition (Paid):** Designed for fleets above **1,000 vCPUs** or operators requiring white-label branding, custom billing integrations, and commercial SLAs. Contact [ComputingStack](https://www.computingstack.com) for licensing.
+
+---
+
+## ⚡ Quick Start
+
+Launch a local trial instance using Docker Compose (check the [`./Install`](./Install) folder for production manifests and HA setup):
+
+```bash
 git clone https://github.com/ComputingStack/Uniview-Kube-Hub.git
-cd Uniview-Kube-Hub/quickstart
+cd Uniview-Kube-Hub/Install
 docker compose up -d
 ```
 
-For production high-availability deployments, custom OIDC setup, and cluster onboarding instructions, see the [Installation Directory](./Install) or our [Official Documentation](https://computingstack.com).
+---
 
-
-## 🏗️ Architecture Overview
+## 🏗️ Architecture & How It Works
 
 <p align="center">
-  <table align="center" style="border: 1px solid #d0d7de; border-radius: 6px; padding: 10px;">
-    <tr>
-      <td>
-        <img src="./images/uniview-framework.svg" alt="Uniview Framework" width="450">
-      </td>
-    </tr>
-  </table>
+  <img src="./images/uniview-framework.svg" alt="Uniview Kube Hub Architecture" width="520">
 </p>
 
-## 🎯 Purpose-Built to Eliminate Legacy Bottlenecks
+1. **Decoupled Auth IDP (Token Factory):** Built on a customized OpenStack Keystone core, the identity engine sits outside your Kubernetes clusters. It federates with your existing OIDC provider (Keycloak, Okta, Entra ID) once—issuing short-lived tokens for human engineers and revocable long-lived tokens for CI/CD pipelines like Argo CD or Flux.
+2. **Kubernetes API Broker:** Acts as a unified gateway in front of all onboarded clusters. It authenticates every call and forwards requests downstream using standard Kubernetes OIDC group and user impersonation headers (`Impersonate-User`, `Impersonate-Group`), enforcing static RBAC boundaries natively without touching `kube-apiserver` flags.
+3. **3-Stage Billing Pipeline:** Collects standard Prometheus metrics across clusters, applies flexible rate cards in a rating engine, and connects to payment gateways for automated invoicing or internal showback.
 
-Engineered on cloud-native standards and Zero-Trust principles, Uniview Kube Hub removes the heavy cluster agents, CLI wrappers, and operational drift common in traditional Kubernetes management tools.
+---
 
-### 🔐 Access Control & RBAC Improvements
+## 🎯 Core Capabilities
 
-* **100% Native CLI Workflow:** Eliminates proprietary wrappers (like Teleport `tsh`) and clunky OIDC login loops—developers keep standard `kubectl`, `virtctl`, and Helm workflows with zero extra binaries.
-* **Full Protocol & Streaming Support:** Battle-tested API broker supports HTTPS, persistent WebSockets (`exec`, `logs`, `port-forward`, `virtctl`), JSON/Protobuf payloads, and multi-version Kubernetes APIs.
-* **Self-Service Machine Tokens:** Replaces fragile custom glue scripts with an **Enterprise Token Factory** that issues purpose-scoped CI/CD tokens with configurable lifespans, issuer accountability, and instant revocation.
-* **Zero X.509 / PKI Plumbing:** Delivers browser-based OIDC/SSO out of the box without manual client-certificate minting or rotation overhead.
-* **Instant Onboarding & Global Revocation:** Grant or revoke user access across hundreds of clusters in one click, backed by centralized audit trails for SOC 2 and GDPR compliance.
+### 🔐 Zero-Trust Access Control & Unmodified CLI
+* **Pure Native CLI Experience:** Engineers download a standard `kubeconfig` and keep using unmodified `kubectl`, `virtctl`, and Helm—eliminating custom CLI wrappers (like Teleport `tsh`), repeated OIDC browser loops, and X.509 certificate rotation headaches.
+* **Full Streaming & Protocol Support:** Proxies HTTPS, JSON/Protobuf payloads, and persistent WebSockets (`exec`, `logs`, `port-forward`, `noVNC`) across multi-version clusters.
+* **SOC 2 & GDPR Auditability:** Centralizes RBAC policies, audit logs, and one-click global access revocation across your entire fleet.
 
-### 🏢 Comprehensive Multi-Tenancy Improvements
+### 🏢 Agentless Soft & Hard Multi-Tenancy
+* **Zero In-Cluster Overhead:** Leaves target control planes 100% untouched—no syncer pods, admission webhooks, or custom CRDs to break Kubernetes upgrades.
+* **Flexible Isolation Levels:** Combine namespace-level tenant grouping (soft multi-tenancy) with dedicated cluster and GPU node-pool assignments (hard multi-tenancy) from one control plane.
+* **Parallel Coexistence:** Runs safely alongside existing tools like Rancher or OpenShift with zero cross-interference during migration.
 
-* **Zero In-Cluster Footprint:** External, agentless broker design installs zero pods, sidecars, or custom CRDs on your target clusters—leaving control planes 100% native and upgrade-safe.
-* **Both Soft & Hard Multi-Tenancy:** Supports namespace-level grouping (like Capsule) and dedicated cluster isolation (like vCluster) in a single control plane without syncer bottlenecks.
-* **Unblocked Workloads & CRDs:** Because no resource-syncing layer sits inside your clusters, workloads like **KubeVirt VMs**, **Knative**, and **NVIDIA GPU operators** run natively.
-* **Dual End-User & Admin Consoles:** Gives tenants a clean, self-service workspace console separate from cluttered cluster-admin views.
-* **Built-In Metering & Quote-to-Cash Billing:** Aggregates cross-cluster Prometheus metrics out of the box with rate cards, invoicing, and payment gateway integration.
+### 🤖 Turnkey AI/GPU Pods, KubeVirt VMs & Serverless
+* **RunPod-Style AI Pod-as-a-Service:** Tag GPU clusters (e.g., H100/H200) so researchers and tenants can launch pre-built **vLLM** inference endpoints and **Jupyter** workspaces with persistent storage and ingress in a few clicks.
+* **KubeVirt VMs + Browser noVNC:** Guided VM provisioning with SSH key management and zero-agent browser **noVNC** consoles.
+* **Knative Serverless:** Provides a Lambda-style interface for scale-to-zero functions inside isolated tenant namespaces.
+
+### 🌐 CAPI Cluster-as-a-Service & Cross-Cluster Metering
+* **Visual Cluster API (CAPI) Lifecycle:** Connect a CAPI management cluster to provision, troubleshoot, auto-onboard, and monetize workload clusters from one UI.
+* **Minute-by-Minute GPU & Resource Metering:** Tracks vCPU, RAM, storage, and GPU consumption across every cluster using standard Prometheus metrics—displaying both raw resource units and dollar spend.
+
+---
 
 ## 🚀 How Uniview Compares
 
-* **vs. vCluster (Zero Cluster Bloat):** Delivers isolated tenant workspaces and dedicated node mapping without nested API servers, syncer pods, or CRD version-skew blockers.
-* **vs. Rancher Prime (Zero Lock-In):** Connects to any existing EKS, AKS, GKE, CAPI, or bare-metal cluster without forcing a proprietary Kubernetes distribution, while adding an end-user tenant console.
-* **vs. Teleport (Unmodified UX):** Provides centralized OIDC SSO and instant revocation without custom CLI binaries or short-lived certificate headaches for CI/CD automation.
-* **vs. Capsule (Pure Upstream Compatibility):** Enforces tenant boundaries externally without in-cluster webhooks or API interception that lag behind new Kubernetes features.
-
+* **vs. vCluster & Capsule (Zero Cluster Bloat):** Enforces tenant isolation externally via API brokering and native RBAC—eliminating nested API servers, syncer pods, webhook bottlenecks, and CRD version skew.
+* **vs. Rancher Prime & OpenShift (Zero Lock-In & Tenant UX):** Works across any existing upstream or managed Kubernetes distribution without forcing an opinionated OS/distro, while separating clean self-service tenant workspaces from admin consoles.
+* **vs. Teleport (100% Native CLI):** Delivers centralized OIDC SSO and instant global revocation without custom client binaries or short-lived certificate plumbing.
+* **vs. OpenCost / Kubecost (Fleet-Wide Quote-to-Cash):** Aggregates multi-cluster GPU and compute usage out of the box with built-in rate cards, invoicing, and payment gateway settlement.
