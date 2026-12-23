@@ -61,10 +61,13 @@ docker compose up -d
 * **Full Streaming & Protocol Support:** Proxies HTTPS, JSON/Protobuf payloads, and persistent WebSockets (`exec`, `logs`, `port-forward`, `noVNC`) across multi-version clusters.
 * **Cross-Cluster Federation:** Unify identity, RBAC, and tenant workspaces across distributed bare-metal, private, and cloud Kubernetes clusters from a single control plane.
 
-### 🏢 Agentless Cross-Cluster & Storage Multi-Tenancy
+### 🏢 Agentless Cross-Cluster, Storage & Hybrid Stack Multi-Tenancy
 * **Zero In-Cluster Overhead:** Leaves target control planes 100% untouched—no syncer pods, admission webhooks, or custom CRDs to break Kubernetes upgrades.
-* **Flexible Compute & Storage Isolation:** Combine namespace-level grouping (soft multi-tenancy) with dedicated clusters, GPU node pools, and **tenant-isolated Ceph storage** (RBD block volumes, CephFS, and S3 object storage classes/quotas) from one control plane.
+* **Unified AI Workload Tenancy (Data + GPU + Compute):** Modern AI workloads span more than a single cluster. Bind **Kubernetes namespaces/clusters**, **Ceph storage** (datasets, checkpoints, S3 buckets, PVCs), and **OpenStack VMs/networks** (when bare-metal or legacy VM workloads are needed) into one cohesive tenant workspace.
+* **Cross-Cluster Federation Without Silos:** Span a single tenant seamlessly across multiple clusters, regions, or GPU tiers (e.g., shared inference cluster + dedicated training cluster) under one unified RBAC, quota, and billing plane—no per-cluster user duplication.
+* **Soft-to-Hard Isolation Continuum:** Graduate tenants effortlessly from shared namespaces to dedicated GPU node pools or full clusters as their AI workloads scale, without changing their workflow or tooling.
 * **Parallel Coexistence:** Runs safely alongside existing tools like Rancher or OpenShift with zero cross-interference during migration.
+
 
 ### 🖥️ Unified Console, KubeVirt VMs & Full-Object Management
 * **Namespace Hub & Cluster Hub:** Manage both soft multi-tenancy (isolated tenant namespaces on shared clusters) and hard multi-tenancy (dedicated full-cluster access) from a single pane of glass—with one-click sharing and instant access revocation.
