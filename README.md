@@ -79,7 +79,7 @@ docker compose up -d
 * **Minute-by-Minute GPU, Storage & Resource Metering:** Tracks vCPU, RAM, Ceph storage, and GPU consumption across every cluster using standard Prometheus metrics—displaying both raw resource units and dollar spend.
 ---
 
-## 🚀 How Uniview Compares
+## 🚀 How Uniview Kube Hub Compares
 
 * **vs. vCluster & Capsule (Zero Cluster Bloat):** Enforces tenant isolation externally via API brokering and native RBAC—eliminating nested API servers, syncer pods, webhook bottlenecks, and CRD version skew.
 * **vs. Rancher Prime & OpenShift (Zero Lock-In & Tenant UX):** Works across any existing upstream or managed Kubernetes distribution without forcing an opinionated OS/distro, while separating clean self-service tenant workspaces from admin consoles.
