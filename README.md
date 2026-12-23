@@ -51,27 +51,29 @@ docker compose up -d
 
 ---
 
-## 🎯 Core Capabilities
+### 🚀 Built for Neoclouds & Sovereign AI Clouds
+* **High-Efficiency GPU Sharing:** Pack 1-to-8 GPU workloads, NVIDIA MIG slices, and KubeVirt VMs tightly across shared GPU clusters—maximizing hardware utilization without stranding expensive accelerators in idle silos.
+* **Noisy-Neighbor & Compliance Guardrails:** Enforce strict compute, network, and storage boundaries alongside centralized RBAC, audit trails, and one-click revocation to satisfy **SOC 2** and **GDPR** requirements.
+* **Decoupled Provisioning & Day-2 Operations:** Bring any cluster provisioned via **Cluster API (CAPI)**, Terraform, or bare-metal automation—separating infrastructure lifecycle from Day-2 multi-tenant onboarding, governance, and billing.
 
 ### 🔐 Zero-Trust Access Control & Unmodified CLI
-* **Pure Native CLI Experience:** Engineers download a standard `kubeconfig` and keep using unmodified `kubectl`, `virtctl`, and Helm—eliminating custom CLI wrappers (like Teleport `tsh`), repeated OIDC browser loops, and X.509 certificate rotation headaches.
+* **Pure Native CLI Experience:** Engineers download a standard `kubeconfig` (with long-lived machine tokens) and keep using unmodified `kubectl`, `virtctl`, and Helm—eliminating custom CLI wrappers (like Teleport `tsh`), repeated OIDC browser loops, and X.509 certificate rotation headaches.
 * **Full Streaming & Protocol Support:** Proxies HTTPS, JSON/Protobuf payloads, and persistent WebSockets (`exec`, `logs`, `port-forward`, `noVNC`) across multi-version clusters.
-* **SOC 2 & GDPR Auditability:** Centralizes RBAC policies, audit logs, and one-click global access revocation across your entire fleet.
+* **Cross-Cluster Federation:** Unify identity, RBAC, and tenant workspaces across distributed bare-metal, private, and cloud Kubernetes clusters from a single control plane.
 
-### 🏢 Agentless Soft & Hard Multi-Tenancy
+### 🏢 Agentless Cross-Cluster & Storage Multi-Tenancy
 * **Zero In-Cluster Overhead:** Leaves target control planes 100% untouched—no syncer pods, admission webhooks, or custom CRDs to break Kubernetes upgrades.
-* **Flexible Isolation Levels:** Combine namespace-level tenant grouping (soft multi-tenancy) with dedicated cluster and GPU node-pool assignments (hard multi-tenancy) from one control plane.
+* **Flexible Compute & Storage Isolation:** Combine namespace-level grouping (soft multi-tenancy) with dedicated clusters, GPU node pools, and **tenant-isolated Ceph storage** (RBD block volumes, CephFS, and S3 object storage classes/quotas) from one control plane.
 * **Parallel Coexistence:** Runs safely alongside existing tools like Rancher or OpenShift with zero cross-interference during migration.
 
-### 🤖 Turnkey AI/GPU Pods, KubeVirt VMs & Serverless
-* **RunPod-Style AI Pod-as-a-Service:** Tag GPU clusters (e.g., H100/H200) so researchers and tenants can launch pre-built **vLLM** inference endpoints and **Jupyter** workspaces with persistent storage and ingress in a few clicks.
-* **KubeVirt VMs + Browser noVNC:** Guided VM provisioning with SSH key management and zero-agent browser **noVNC** consoles.
-* **Knative Serverless:** Provides a Lambda-style interface for scale-to-zero functions inside isolated tenant namespaces.
+### 🖥️ Unified Console, KubeVirt VMs & Full-Object Management
+* **Namespace Hub & Cluster Hub:** Manage both soft multi-tenancy (isolated tenant namespaces on shared clusters) and hard multi-tenancy (dedicated full-cluster access) from a single pane of glass—with one-click sharing and instant access revocation.
+* **KubeVirt VM Support via API Broker:** Provision and manage KubeVirt virtual machines directly through the API Broker and Web Console with SSH key management and browser-based **noVNC** consoles.
+* **Full Kubernetes Object & WebSocket Coverage:** Complete user and admin consoles covering core and workload resources (`Deployments`, `StatefulSets`, `DaemonSets`, `Jobs`, `CronJobs`, `Services`, `PVCs`) alongside native browser `exec`, live `logs`, and `port-forward` over WebSockets.
 
 ### 🌐 CAPI Cluster-as-a-Service & Cross-Cluster Metering
 * **Visual Cluster API (CAPI) Lifecycle:** Connect a CAPI management cluster to provision, troubleshoot, auto-onboard, and monetize workload clusters from one UI.
-* **Minute-by-Minute GPU & Resource Metering:** Tracks vCPU, RAM, storage, and GPU consumption across every cluster using standard Prometheus metrics—displaying both raw resource units and dollar spend.
-
+* **Minute-by-Minute GPU, Storage & Resource Metering:** Tracks vCPU, RAM, Ceph storage, and GPU consumption across every cluster using standard Prometheus metrics—displaying both raw resource units and dollar spend.
 ---
 
 ## 🚀 How Uniview Compares
