@@ -5,7 +5,7 @@ namespace: uniview-systems
 
 resources:
   - deploy.yaml
-  - admin-rbac.yaml
+  - admin-tenant-rbac.yaml
 
 secretGenerator:
   - name: uniview-agent-secrets
