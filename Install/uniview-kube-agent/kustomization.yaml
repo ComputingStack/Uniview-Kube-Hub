@@ -4,9 +4,30 @@ kind: Kustomization
 namespace: uniview-systems
 
 resources:
-  - deployment.yaml
+  - deploy.yaml
+  - admin-rbac.yaml
 
 secretGenerator:
   - name: uniview-agent-secrets
     envs:
       - agent.env
+
+configMapGenerator:
+  - name: uniview-agent-params
+    envs:
+      - agent.env
+    options:
+      annotations:
+        config.kubernetes.io/local-config: "true"
+
+replacements:
+  - source:
+      kind: ConfigMap
+      name: uniview-agent-params
+      fieldPath: data.TENANT_ID
+    targets:
+      - select:
+          kind: ClusterRoleBinding
+          name: uniview-tenant-admin-binding
+        fieldPaths:
+          - subjects.[kind=Group].name
