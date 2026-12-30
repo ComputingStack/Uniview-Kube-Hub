@@ -49,7 +49,7 @@ spec:
         - name: dockerhub-creds-gcr
       containers:
         - name: uniview-agent
-          image: northamerica-northeast1-docker.pkg.dev/keycloak-458018/knative-apps/uniview-k8s-agent:v12
+          image: computingstack/uniview-kube-hub-agent:latest
           imagePullPolicy: IfNotPresent
           envFrom:
             - secretRef:
