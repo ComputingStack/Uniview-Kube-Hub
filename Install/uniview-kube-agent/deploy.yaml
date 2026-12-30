@@ -54,5 +54,5 @@ spec:
           envFrom:
             - secretRef:
                 name: uniview-agent-secrets
-          restartPolicy: Always
-          terminationGracePeriodSeconds: 30
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
