@@ -42,7 +42,7 @@ docker compose up -d
 ## 🏗️ Architecture & How It Works
 
 <p align="center">
-  <img src="./images/uniview-framework.svg" alt="Uniview Kube Hub Architecture" width="520">
+  <img src="./images/uniview-arch.jpeg" alt="Uniview Kube Hub Architecture" width="520">
 </p>
 
 1. **Decoupled Self-Hosted Auth IDP (Token Factory):** Built on a customized OpenStack Keystone core, the identity engine deploys as a dedicated management service **inside your enterprise network—external to your workload Kubernetes clusters** so target control planes remain untouched. It federates with your existing OIDC provider (Keycloak, Okta, Entra ID) once—issuing short-lived tokens for human engineers and revocable long-lived tokens for CI/CD pipelines like Argo CD or Flux.
