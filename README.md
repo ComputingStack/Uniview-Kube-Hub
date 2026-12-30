@@ -1,6 +1,9 @@
 # Uniview Kube Hub
 
-**Uniview Kube Hub** is a **100% self-hosted** Kubernetes multi-tenancy, Zero-Trust RBAC, and GPU/AI monetization control plane deployed **inside your own VPC, on-prem data center, or air-gapped enterprise perimeter**. Built for platform teams and Cloud Service Providers (CSPs), it connects to your EKS, AKS, GKE, OpenShift, and bare-metal clusters with zero in-cluster agents—giving engineers an unmodified `kubectl` workflow and giving tenants a self-service web console.
+**Uniview Kube Hub** is a **100% self-hosted** Kubernetes multi-tenancy, Zero-Trust RBAC, and GPU/AI monetization control plane deployed **inside your own VPC, on-prem data center, or air-gapped enterprise perimeter**. Built for platform teams with DevSecOps Zero trust Access facilitated and Cloud Service Providers (CSPs) needing a complete billing pipeline, it connects to your EKS, AKS, GKE, OpenShift, and bare-metal clusters via an outbound, stateless reverse tunnel with **zero secrets in transit**—giving engineers an unmodified `kubectl` and Headlamp-alternative visual workflow while giving tenants a self-service web console. Engineered with Go, Python, and Node.js, it is built secure for SOC 2 and GDPR, running efficiently with low developer friction and near-zero maintenance.
+
+
+
 
 > **Self-Hosted Enterprise Perimeter Deployment (Not a Hosted SaaS):** Uniview Kube Hub runs entirely on your own infrastructure with zero external SaaS dependencies or outbound cluster telemetry. This repository hosts the deployment manifests, Compose files, and installation artifacts. While the core engine source code is maintained privately, **pre-built production container images are published in a public registry (`computingstack/uniview-kube-hub`) and can be pulled immediately**—with no sign-up, sales gate, or license key required for fleets under **1,000 vCPUs**.
 
@@ -47,7 +50,8 @@ docker compose up -d
 
 1. **Decoupled Self-Hosted Auth IDP (Token Factory):** Built on a customized OpenStack Keystone core, the identity engine deploys as a dedicated management service **inside your enterprise network—external to your workload Kubernetes clusters** so target control planes remain untouched. It federates with your existing OIDC provider (Keycloak, Okta, Entra ID) once—issuing short-lived tokens for human engineers and revocable long-lived tokens for CI/CD pipelines like Argo CD or Flux.
 2. **Perimeter Kubernetes API Broker:** Runs inside your firewall as a unified gateway in front of all onboarded clusters. It authenticates every call and forwards requests downstream using standard Kubernetes OIDC group and user impersonation headers (`Impersonate-User`, `Impersonate-Group`), enforcing static RBAC boundaries natively without touching `kube-apiserver` flags or sending credentials outside your perimeter.
-3. **3-Stage Private Billing Pipeline:** Collects standard Prometheus metrics across your internal clusters, applies flexible rate cards in a rating engine, and connects to payment gateways for automated invoicing or internal showback.
+3. **High-Security, Stateless, Maintenance-Free Tunnel Agent:** Establishes an outbound-only tunnel that hides your internal cluster topology from external exposure—integrating clusters in private networks effortlessly with **zero cluster secrets in transit** and zero credentials ever leaving your perimeter.
+4. **3-Stage Private Billing Pipeline:** Collects standard Prometheus metrics across your internal clusters, applies flexible rate cards in a rating engine, and connects to payment gateways for automated invoicing or internal showback.
 
 ---
 
