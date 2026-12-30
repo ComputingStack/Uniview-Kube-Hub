@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: uniview-systems
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: uniview-console-admin
+  namespace: uniview-systems
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: uniview-console-admin-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: uniview-console-admin
+    namespace: uniview-systems
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uniview-agent
+  namespace: uniview-systems
+  labels:
+    app: uniview-agent
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  selector:
+    matchLabels:
+      app: uniview-agent
+  template:
+    metadata:
+      labels:
+        app: uniview-agent
+    spec:
+      serviceAccountName: uniview-console-admin
+      imagePullSecrets:
+        - name: dockerhub-creds-gcr
+      containers:
+        - name: uniview-agent
+          image: northamerica-northeast1-docker.pkg.dev/keycloak-458018/knative-apps/uniview-k8s-agent:v12
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: uniview-agent-secrets
+          restartPolicy: Always
+          terminationGracePeriodSeconds: 30
