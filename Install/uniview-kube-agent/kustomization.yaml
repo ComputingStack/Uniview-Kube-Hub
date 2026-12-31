@@ -13,17 +13,40 @@ secretGenerator:
       - agent.env
 
 configMapGenerator:
-  - name: uniview-agent-params
+  - name: uniview-agent-config
     envs:
       - agent.env
-    options:
-      annotations:
-        config.kubernetes.io/local-config: "true"
+
+patches:
+  - target:
+      kind: ConfigMap
+      name: uniview-agent-config
+    patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: uniview-agent-config
+      data:
+        APP_CREDENTIAL_ID: null
+        APP_CREDENTIAL_SECRET: null
+
+  - target:
+      kind: Secret
+      name: uniview-agent-secrets
+    patch: |-
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: uniview-agent-secrets
+      data:
+        UNIVIEW_URL: null
+        CLUSTER_UUID: null
+        TENANT_ID: null
 
 replacements:
   - source:
       kind: ConfigMap
-      name: uniview-agent-params
+      name: uniview-agent-config
       fieldPath: data.TENANT_ID
     targets:
       - select:
