@@ -1,7 +1,7 @@
 uniview:
     image: computingstack/uniview-kube-hub:latest
     container_name: uniview
-    restart: always
+    restart: on-failure:5
     depends_on:
       uniview-idp:
         condition: service_healthy
